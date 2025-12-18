@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI IS THE ENEMY — EXTREME MODE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <h1>UI IS THE ENEMY</h1>
+            <h2>EXTREME MODE</h2>
+            <p>You think you understand interfaces.</p>
+            <p>You believe buttons do what they say.</p>
+            <p>You trust visual feedback.</p>
+            <p class="warning">YOU ARE WRONG.</p>
+            <p>20 levels. Each one will betray you.</p>
+            <p>The UI is not here to help you.</p>
+            <p style="margin-top: 30px; font-size: 0.8em; color: #666;">
+                This is a psychological experiment in hostile UX design.<br>
+                You will be frustrated. That is the point.
+            </p>
+            <button class="btn" id="start-btn">I ACCEPT THE CHALLENGE</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen">
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-item">
+                    LEVEL: <span id="level-num">1</span>/20
+                </div>
+                <div class="hud-item">
+                    CLICKS: <span id="click-count">0</span>
+                </div>
+                <div class="hud-item">
+                    TIME: <span id="time-count">0</span>s
+                </div>
+            </div>
+
+            <!-- Level Container -->
+            <div id="level-container"></div>
+
+            <!-- Frustration Meter (Fake) -->
+            <div id="frustration">
+                <div>FRUSTRATION LEVEL</div>
+                <div id="frustration-bar">
+                    <div id="frustration-fill"></div>
+                </div>
+            </div>
+
+            <!-- Fake Cursor -->
+            <div id="fake-cursor"></div>
+
+            <!-- System Message -->
+            <div class="system-msg" id="system-msg"></div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="end-screen">
+            <h1>CONGRATULATIONS?</h1>
+            <p style="margin: 20px 0; font-size: 1.2em;">You completed all 20 levels.</p>
+            <p>But did you really win?</p>
+            <p>Or did the UI just let you think you did?</p>
+            <p style="margin-top: 30px;">FINAL STATS:</p>
+            <div style="margin: 20px 0; line-height: 2;">
+                Total Time: <span id="final-time">0</span>s<br>
+                Total Clicks: <span id="final-clicks">0</span><br>
+                Lies Believed: <span id="lies-count">∞</span>
+            </div>
+            <p style="margin-top: 30px; color: #666; font-size: 0.9em;">
+                You can never truly trust a user interface again.
+            </p>
+            <button class="btn" onclick="location.reload()">RESTART (IF YOU DARE)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

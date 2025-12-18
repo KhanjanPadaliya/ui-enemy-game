@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #0a0a0a;
+    color: #00ff00;
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Start Screen */
+#start-screen {
+    text-align: center;
+    max-width: 600px;
+    padding: 40px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 2px solid #00ff00;
+}
+
+#start-screen h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+#start-screen p {
+    margin: 15px 0;
+    line-height: 1.6;
+    color: #00cc00;
+}
+
+.warning {
+    color: #ff0000;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 40px;
+    background: #001100;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 10px;
+}
+
+.btn:hover {
+    background: #00ff00;
+    color: #000;
+}
+
+/* Game Screen */
+#game-screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 100;
+}
+
+.hud-item {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 20px;
+    border: 1px solid #00ff00;
+}
+
+/* Level Container */
+#level-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.level-title {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.instruction {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    text-align: center;
+    max-width: 600px;
+}
+
+/* Level-specific buttons */
+.game-btn {
+    padding: 20px 50px;
+    background: #001100;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 1.3em;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+    transition: all 0.1s;
+}
+
+.game-btn:hover {
+    background: #002200;
+}
+
+.game-btn.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Fake elements */
+.fake-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 0, 0, 0.1);
+    display: none;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.fake-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px;
+    border: 3px solid #ff0000;
+    text-align: center;
+    display: none;
+    z-index: 10000;
+}
+
+/* Progress bar */
+#progress-container {
+    width: 80%;
+    height: 30px;
+    background: #001100;
+    border: 2px solid #00ff00;
+    margin: 20px 0;
+    position: relative;
+}
+
+#progress-bar {
+    height: 100%;
+    background: #00ff00;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+/* Frustration meter (fake) */
+#frustration {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #ff0000;
+}
+
+#frustration-bar {
+    width: 200px;
+    height: 20px;
+    background: #110000;
+    border: 1px solid #ff0000;
+    margin-top: 10px;
+}
+
+#frustration-fill {
+    height: 100%;
+    background: #ff0000;
+    width: 0%;
+    transition: width 0.5s;
+}
+
+/* Cursor effects */
+.cursor-lag {
+    cursor: none !important;
+}
+
+#fake-cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ff0000;
+    position: fixed;
+    pointer-events: none;
+    display: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+}
+
+/* Hidden elements */
+.hidden-btn {
+    opacity: 0;
+}
+
+/* End Screen */
+#end-screen {
+    display: none;
+    text-align: center;
+    max-width: 700px;
+    padding: 40px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 2px solid #00ff00;
+}
+
+/* Animation effects */
+@keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    25% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, -2px); }
+}
+
+.glitch {
+    animation: glitch 0.3s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+/* Distraction elements */
+.distraction {
+    position: absolute;
+    padding: 10px 20px;
+    background: #110000;
+    color: #ff0000;
+    border: 1px solid #ff0000;
+    font-size: 0.9em;
+    z-index: 50;
+}
+
+/* Timer */
+#timer {
+    font-size: 2em;
+    color: #ff0000;
+    margin: 20px 0;
+}
+
+/* Multiple choice grid */
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 600px;
+}
+
+/* Invisible clickable area */
+.secret-zone {
+    position: absolute;
+    background: transparent;
+    cursor: default;
+}
+
+/* System messages */
+.system-msg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 30px 50px;
+    border: 2px solid #00ff00;
+    text-align: center;
+    z-index: 10000;
+    display: none;
+}
